@@ -1,5 +1,5 @@
 Contents
 * [Home](Home)
-* [User Guide](user_guide)
-* [Integration Guide](api_guide)
-* [Application Design](design)
+* [User Guide](User-Guide)
+* [Integration Guide](Integration-Guide)
+* [Application Design](Application-Design)
