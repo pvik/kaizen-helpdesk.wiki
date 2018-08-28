@@ -1,8 +1,8 @@
 ## Welcome to the Kaizen Help Desk wiki!
 
-### [Integration Guide](api_guide)
+### [Integration Guide](Integration Guide)
 
 ### Application Design
 
-* [User Authentication](app_design/user_auth)
-* [Database Schema](app_design/db)
+* [User Authentication](User Authentication)
+* [Database Schema](Database Design)
