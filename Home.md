@@ -4,5 +4,5 @@
 
 ### Application Design
 
-* [User Authentication](design_user_auth)
-* [Database Schema](design_db)
+* [User Authentication](app_design/user_auth)
+* [Database Schema](app_design/db)
