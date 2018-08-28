@@ -1,4 +1,0 @@
-## Database Design
-
-### User Details
-
