@@ -1,2 +1,2 @@
-# Authntication Scheme
-USe Argon2ID
+### Authentication Scheme
+Use Argon2ID
