@@ -21,7 +21,7 @@
 
 ### [Integration Guide](Integration-Guide)
 
-### Application Design
+### [Application Design](Application-Design)
 
 * [User Authentication](User-Authentication)
 * [Database Schema](Database-Design)
