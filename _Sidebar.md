@@ -1,4 +1,4 @@
-Custom Side Bar
+Contents
 
 * [User Guide](user_guide)
 * [Integration Guide](api_guide)
