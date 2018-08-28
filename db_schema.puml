@@ -1,0 +1,69 @@
+@startuml
+' uncomment the line below if you're using computer with a retina display
+' skinparam dpi 300
+!define Table(name,desc) class name as "desc" << (T,#FFAAAA) >>
+' we use bold for primary key
+' green color for unique
+' and underscore for not_null
+!define primary_key(x) <b>x</b>
+!define unique(x) <color:green>x</color>
+!define not_null(x) <u>x</u>
+' other tags available:
+' <i></i>
+' <back:COLOR></color>, where color is a color name or html color code
+' (#FFAACC)
+' see: http://plantuml.com/classes.html#More
+hide methods
+hide stereotypes
+
+' entities
+
+Table(user_type, "USER_TYPE") {
+primary_key(user_type_id) INTEGER
+not_null(unique(user_type)) VARCHAR[50]
+}
+
+Table(user_detail, "USER_DETAIL") {
+primary_key(user_detail_id) INTEGER
+not_null(unique(user_name)) VARCHAR[128]
+user_type_id INT <i>FK::user_type_id</i>
+active BOOL
+api_key VARCHAR[512]
+not_null(unique(email)) VARCHAR[512]
+phone_number VARCHAR[15]
+created_on TIMESTAMP
+last_login TIMESTAMP
+}
+
+Table(user_auth, "USER_AUTH") {
+primary_key(user_auth_id) INTEGER
+not_null(user_id) INT <i>FK::user_detail_id</i>
+not_null(password) VARCHAR[512]
+}
+
+Table(user_group, "USER_GROUP") {
+primary_key(user_group_id) INTEGER
+not_null(unique(user_group_name)) VARCHAR[100]
+}
+
+Table(user_group_membership, "USER_GROUP_MEMBERSHIP") {
+primary_key(user_group_membership_id) INTEGER
+not_null(user_detail_id) INTEGER <i>FK::user_detail_id</i>
+not_null(user_group_id) INTEGER <i>FK::user_group_id</i>
+added_on TIMESTAMP
+active BOOL
+}
+
+' relationships
+' one-to-one relationship
+user_detail -- user_type : "A user only \nhas one type"
+user_auth -- user_detail : "A user only \nhas one auth"
+
+' one to many relationship
+' user --> session : "A user may have\n many sessions"
+
+' many to many relationship
+' Add mark if you like
+user_detail "1" --> "*" user_group_membership : "A user may be \nin many groups"
+user_group "1" --> "*" user_group_membership : "A group may \ncontain many users"
+@enduml
