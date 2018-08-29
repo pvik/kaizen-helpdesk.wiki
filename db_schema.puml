@@ -27,9 +27,12 @@ Table(user_detail, "USER_DETAIL") {
 primary_key(user_detail_id) INTEGER
 not_null(unique(user_name)) VARCHAR[128]
 user_type_id INT <i>FK::user_type_id</i>
+not_null(first_name) VARCHAR[512]
+not_null(last_name) VARCHAR[512]
 active BOOL
 api_key VARCHAR[512]
 not_null(unique(email)) VARCHAR[512]
+secondary_email VARCHAR[512]
 phone_number VARCHAR[15]
 created_on TIMESTAMP
 last_login TIMESTAMP
