@@ -1,0 +1,33 @@
+@startuml
+
+start
+
+:Inbound Request;
+
+if (user == admin?) then (yes)
+  
+else (no)
+  :Permission Rules;
+endif
+
+:Validations;
+
+:Action Rules; 
+
+partition Transaction {
+     :perform API operation;
+
+    :perform queued operations
+    from Action Rules;
+}
+
+fork
+    :Response;
+fork again
+    :Notifications __Async__;
+    detach
+endfork
+
+stop
+
+@enduml
