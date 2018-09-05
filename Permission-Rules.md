@@ -10,9 +10,17 @@
 
 ```
 
-When any request comes into the Application, the request is first authenticated.
 
-After authentication, The request is checked for permission against all matching permission rules given to the authenticated user (by an Admin). As soon as the first qualifying rule providing permission to perform the requested operation is found,  the request is allowed to move along the application pipeline. If no matching permission rule is found, then a HTTP/403 error will be returned.
+A Permission Rule is made of the following:
+
+* Entity : Which Entity to match against [Ticket, Note]
+* Qualification : A Request Qualification which will be matched against API Request Map. More info [here](Qualifications)
+* Permission : [Allow, Deny]
+* Order : The order in which permissions should be checked [Integer]
+
+When any request comes into the Application, the request is first authenticated (The signed JWT is verified to confirm identity). 
+
+After authentication, The request is checked for permission against all matching permission rules given to the authenticated user (by an Admin). As soon as the first qualifying rule providing permission to perform the requested operation is found,  the request is allowed to move along the application pipeline. By Default all .
 
 All Users by default start with no permissions. 
 

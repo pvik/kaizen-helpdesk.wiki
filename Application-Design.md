@@ -1,4 +1,5 @@
 * [Database Design](Database-Design)
 * [User Authentication](User-Authentication)
 * [Process Pipeline](Process-Pipeline)
+* [Qualifications](Qualifications)
 * [Permission Rules](Permission-Rules)
