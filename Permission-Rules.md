@@ -2,27 +2,47 @@
 
 ```
 
- 	 +-------------------+		+----------------+		|          {Operation, 
+     +-------------------+		+----------------+		|          {Operation, 
   <--|  Permission Rules |<-----| Authentication |------<-----------Entity,
- 	 +-------------------+		+----------------+		|           Entity Data}
- 					       	 	                 		|
- 						  API  							|
+     +-------------------+		+----------------+		|           Entity Data}
+
+   API
 
 ```
 
 
 A Permission Rule is made of the following:
 
-* Entity : Which Entity to match against [Ticket, Note]
+* Permission Name : A short human readable name to refer to permission rule
+* Permission Description : A longer permission rule description (optional) 
+* Entity : Which Entity to match against [Ticket, Note, * (match any entity)]
 * Qualification : A Request Qualification which will be matched against API Request Map. More info [here](Qualifications)
-* Permission : [Allow, Deny]
-* Order : The order in which permissions should be checked [Integer]
+* Order : The order in which permissions should be checked [Integer: 0-999]
+* Default : To be considered as a default permission rule [`true`/`false`]
 
 When any request comes into the Application, the request is first authenticated (The signed JWT is verified to confirm identity). 
 
-After authentication, The request is checked for permission against all matching permission rules given to the authenticated user (by an Admin). As soon as the first qualifying rule providing permission to perform the requested operation is found,  the request is allowed to move along the application pipeline. By Default all .
+After authentication, The request is checked for permission against all matching permission rules given to the authenticated user (by an Admin) and all Default Perimission Rules in `Order`. As soon as the first qualifying rule providing permission to perform the requested operation is found,  the request is allowed to move along the application pipeline. 
 
-All Users by default start with no permissions. 
+If there are no permission rules defined, all inbound requests will be denied. This behavior can be easily changed with a catch-all permission rule which will allow all inbound operations:
+
+```
+ Entity: * ,
+ Qualification: nil,
+ Order: 999,
+ Default: true,
+```
+
+To allow any Read operation, you can define a permission rule as follows:
+
+```
+ Entity: * ,
+ Qualification: (api-op = "read")
+ Order: 999,
+ Default: false,
+```
+
+All Users by default start with no permissions, Unless any permissions rules were created with `Default = true`
 
 A system admin can create permission rules and assign them to Users (or User Groups) providing them with access of varying degrees.
 
